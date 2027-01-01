@@ -21,8 +21,11 @@ export default function SettingsMenu() {
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
+  const previousPathname = useRef(pathname)
 
   useEffect(() => {
+    if (previousPathname.current === pathname) return
+    previousPathname.current = pathname
     setOpen(false)
   }, [pathname])
 
