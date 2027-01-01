@@ -1,67 +1,12 @@
-'use client'
-import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
-
-const draw = {
-  hidden: { pathLength: 0, opacity: 0 },
-  visible: (i) => {
-    const delay = 1 + i * 0.5
-    return {
-      pathLength: 1,
-      opacity: 1,
-      transition: {
-        pathLength: { delay, type: 'spring', duration: 2, bounce: 0 },
-        opacity: { delay, duration: 0.01 },
-      },
-    }
-  },
-}
-
+// The y axis from 1024px. PhoneYAxis draws the phone version.
 export default function YAxis() {
-  const size = useWindowSize()
-
-  function useWindowSize() {
-    // Initialize state with undefined width/height so server and client renders match
-    // Learn more here: https://joshwcomeau.com/react/the-perils-of-rehydration/
-    const [windowSize, setWindowSize] = useState({
-      width: 0,
-      height: 0,
-    })
-
-    useEffect(() => {
-      // only execute all the code below in client side
-      // Handler to call on window resize
-      function handleResize() {
-        // Set window width/height to state
-        setWindowSize({
-          width: window.innerWidth,
-          height: window.innerHeight,
-        })
-      }
-
-      // Add event listener
-      window.addEventListener('resize', handleResize)
-
-      // Call handler right away so state gets updated with initial window size
-      handleResize()
-
-      // Remove event listener on cleanup
-      return () => window.removeEventListener('resize', handleResize)
-    }, []) // Empty array ensures that effect is only run on mount
-
-    return windowSize
-  }
-
   return (
     <div
       className='fixed bottom-0 left-[5px] hidden overflow-visible lg:block'
       aria-hidden='true'
     >
-      <motion.svg
-        animate={{ y: -size.height + 40 }}
-        initial={{ y: -45 }}
-        transition={{ duration: 2 }}
-        className=' text-red-600 dark:text-red-400'
+      <svg
+        className='axis-y-tip text-red-600 dark:text-red-400'
         xmlns='http://www.w3.org/2000/svg'
         width='21.507px'
         height='29.28px'
@@ -86,14 +31,10 @@ export default function YAxis() {
             </g>
           </g>
         </g>
-      </motion.svg>
+      </svg>
 
-      <motion.svg
-        // id='arrow-up'
-        animate={{ y: -size.height + 40 }}
-        initial={{ y: -45 }}
-        transition={{ duration: 2 }}
-        className='absolute  text-red-600 dark:text-red-400'
+      <svg
+        className='axis-y-tip absolute text-red-600 dark:text-red-400'
         xmlns='http://www.w3.org/2000/svg'
         width='22px'
         height='16.1636px'
@@ -118,29 +59,23 @@ export default function YAxis() {
             </g>
           </g>
         </g>
-      </motion.svg>
+      </svg>
 
-      <motion.svg
-        variants={draw}
-        className='absolute bottom-0 left-[-1px] origin-center rotate-180 overflow-visible text-red-600 dark:text-red-400'
+      <svg
+        className='axis-y-bar absolute bottom-0 left-[-1px] origin-center rotate-180 overflow-visible text-red-600 dark:text-red-400'
         xmlns='http://www.w3.org/2000/svg'
         width='15'
         xmlnsXlink='http://www.w3.org/1999/xlink'
         style={{ height: 'calc(100vh - 55.43px)' }}
       >
-        <motion.rect
-          animate={{ height: size.height - 55 }}
-          initial={{ height: 30 }}
-          variants={draw}
-          transition={{ duration: 2 }}
-          // className='absolute bottom-0'
+        <rect
           width='5'
-          height='30px'
+          style={{ height: 'calc(100vh - 55px)' }}
           stroke='currentColor'
           fill='currentColor'
           strokeWidth='1'
         />
-      </motion.svg>
+      </svg>
     </div>
   )
 }
