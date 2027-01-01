@@ -1,71 +1,28 @@
-'use client'
-import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
-
+// The x axis from 1024px. AxisNav draws the phone version.
 export default function XAxis() {
-  const size = useWindowSize()
-
-  function useWindowSize() {
-    // Initialize state with undefined width/height so server and client renders match
-    // Learn more here: https://joshwcomeau.com/react/the-perils-of-rehydration/
-    const [windowSize, setWindowSize] = useState({
-      width: 0,
-      height: 0,
-    })
-
-    useEffect(() => {
-      // only execute all the code below in client side
-      // Handler to call on window resize
-      function handleResize() {
-        // Set window width/height to state
-        setWindowSize({
-          width: window.innerWidth,
-          height: window.innerHeight,
-        })
-      }
-
-      // Add event listener
-      window.addEventListener('resize', handleResize)
-
-      // Call handler right away so state gets updated with initial window size
-      handleResize()
-
-      // Remove event listener on cleanup
-      return () => window.removeEventListener('resize', handleResize)
-    }, []) // Empty array ensures that effect is only run on mount
-
-    return windowSize
-  }
-
   return (
     <div
-      className='fixed bottom-[5px] left-0 hidden lg:block'
+      className='invisible fixed bottom-[5px] left-0 lg:visible'
       aria-hidden='true'
     >
-      <motion.svg
-        className='absolute bottom-[-2px] left-0 text-blue-600 dark:text-blue-400'
+      <svg
+        className='axis-x-bar absolute bottom-[-2px] left-0 text-blue-600 dark:text-blue-400'
         xmlns='http://www.w3.org/2000/svg'
         width='30'
         height='15'
         xmlnsXlink='http://www.w3.org/1999/xlink'
         style={{ width: '100vw' }}
       >
-        <motion.rect
-          animate={{ width: size.width - 46 }}
-          initial={{ width: 60 }}
-          transition={{ duration: 2 }}
-          width='30'
+        <rect
+          style={{ width: 'calc(100vw - 46px)' }}
           height='5'
           stroke='currentColor'
           fill='currentColor'
           strokeWidth='1'
         />
-      </motion.svg>
-      <motion.svg
-        animate={{ x: size.width - 51 }}
-        initial={{ x: 45 }}
-        transition={{ duration: 2 }}
-        className='absolute bottom-[3px] text-blue-600 dark:text-blue-400'
+      </svg>
+      <svg
+        className='axis-x-arrow absolute bottom-[3px] text-blue-600 dark:text-blue-400'
         xmlns='http://www.w3.org/2000/svg'
         width='24px'
         height='14.1636px'
@@ -90,12 +47,9 @@ export default function XAxis() {
             </g>
           </g>
         </g>
-      </motion.svg>
-      <motion.svg
-        animate={{ x: size.width - 30 }}
-        initial={{ x: 70 }}
-        transition={{ duration: 2 }}
-        className='absolute bottom-0 text-blue-600 dark:text-blue-400'
+      </svg>
+      <svg
+        className='axis-x-label absolute bottom-0 text-blue-600 dark:text-blue-400'
         xmlns='http://www.w3.org/2000/svg'
         width='22.035px'
         height='20.495px'
@@ -120,7 +74,7 @@ export default function XAxis() {
             </g>
           </g>
         </g>
-      </motion.svg>
+      </svg>
     </div>
   )
 }

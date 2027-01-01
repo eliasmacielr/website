@@ -112,158 +112,89 @@
     }
   }
 
-  #overlay-y-axis {
-    display: flex;
-    position: fixed;
-    width: 100%;
-    height: calc(100vh - 75px);
-    top: 0;
-    left: 0;
-    right: 0;
-    background-color: black;
-    z-index: 2;
-    cursor: pointer;
-    animation: overlayHorizontal;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-    animation-delay: 0.7s;
-    /* animation-timing-function: linear; */
+  /* Wide axes: each piece rests at the far end of its axis */
+  .axis-x-arrow {
+    transform: translateX(calc(100vw - 51px));
+  }
+  .axis-x-label {
+    transform: translateX(calc(100vw - 30px));
+  }
+  .axis-y-tip {
+    transform: translateY(calc(40px - 100vh));
+  }
+  .overlay-x {
+    transform: scaleX(0);
+  }
+  .overlay-y {
+    transform: scaleY(0);
   }
 
-  #overlay-x-axis {
-    display: flex;
-    position: fixed;
-    width: calc(100vw - 120px);
-    height: 100%;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background-color: black;
-    z-index: 2;
-    cursor: pointer;
-    animation: overlayVertical;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-    animation-delay: 0.6s;
-    /* animation-timing-function: linear; */
+  /* They start near the origin. Only transforms change, so nothing reflows. */
+  @media (prefers-reduced-motion: no-preference) {
+    .axis-x-bar {
+      animation: axisXBar 2s ease-out;
+    }
+    .axis-x-arrow {
+      animation: axisXArrow 2s ease-out;
+    }
+    .axis-x-label {
+      animation: axisXLabel 2s ease-out;
+    }
+    .axis-y-bar {
+      animation: axisYBar 2s ease-out;
+    }
+    .axis-y-tip {
+      animation: axisYTip 2s ease-out;
+    }
+    .overlay-x {
+      animation: overlayX 2s ease-out;
+    }
+    .overlay-y {
+      animation: overlayY 2s ease-out;
+    }
   }
 
-  #x-axis-bar rect {
-    animation: expandXAxis;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-  }
-
-  #arrow-right {
-    animation: moveArrowRight;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-    margin-left: -5px; /* compensate for left horizontal space */
-  }
-
-  #x-label {
-    animation: moveXLabel;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-  }
-
-  @keyframes expandXAxis {
+  @keyframes axisXBar {
     from {
-      width: 30px;
-    }
-    to {
-      width: calc(
-        100vw - 46.03px
-      ); /* view width - arrow right (24px) + horizontal space (5px) + x label (22.03px) + horizontal space (5px) */
+      transform: translateX(calc(106px - 100vw));
     }
   }
 
-  @keyframes moveArrowRight {
+  @keyframes axisXArrow {
     from {
-      left: 30px;
-    }
-    to {
-      left: calc(100vw - 46.03px);
+      transform: translateX(45px);
     }
   }
 
-  @keyframes moveXLabel {
+  @keyframes axisXLabel {
     from {
-      left: 54px;
-    }
-    to {
-      left: calc(
-        100vw - 27.03px
-      ); /* view width - horizontal space (5px) + x label (22.03px) + horizontal space (5px) */
+      transform: translateX(70px);
     }
   }
 
-  #y-label {
-    animation: moveYLabel;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-  }
-
-  #arrow-up {
-    animation: moveArrowUp;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-  }
-
-  #y-axis-bar rect {
-    animation: expandYAxis;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-  }
-
-  @keyframes moveYLabel {
+  /* This bar is rotated 180 degrees with the separate rotate property, which
+     applies first, so moving it down the page is a negative offset. */
+  @keyframes axisYBar {
     from {
-      bottom: 51.16px; /* bar (30px) + arrow up (16.16px) + vertical space (5px) */
-    }
-    to {
-      bottom: calc(
-        100vh - 34.27px
-      ); /* view height - vertical space (5px) + y label (29.27px) */
+      transform: translateY(calc(85px - 100vh));
     }
   }
 
-  @keyframes moveArrowUp {
+  @keyframes axisYTip {
     from {
-      bottom: 30px; /* bar (30px) */
-    }
-    to {
-      bottom: calc(
-        100vh - 55.43px
-      ); /* view height - vertical space (5px) + y label (29.27px) + vertical space (5px) + arrow up (16.16px) */
+      transform: translateY(-45px);
     }
   }
 
-  @keyframes expandYAxis {
+  @keyframes overlayX {
     from {
-      height: 30px;
-    }
-    to {
-      height: calc(
-        100vh - 55.43px
-      ); /* view height - vertical space (5px) + y label (29.27px) + vertical space (5px) + arrow up (16.16px) */
+      transform: scaleX(1);
     }
   }
 
-  @keyframes overlayVertical {
+  @keyframes overlayY {
     from {
-      width: calc(100vw - 120px);
-    }
-    to {
-      width: 0px;
-    }
-  }
-
-  @keyframes overlayHorizontal {
-    from {
-      height: calc(100vh - 75px);
-    }
-    to {
-      height: 0px;
+      transform: scaleY(1);
     }
   }
 }
