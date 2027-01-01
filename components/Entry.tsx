@@ -52,9 +52,9 @@ export default function Entry({
   )
 }
 
-// Keeps a date range on one line
+// Keeps a date range on one line from lg up; wraps on narrow screens
 export function Dates({ children }: { children: React.ReactNode }) {
-  return <span className='whitespace-nowrap'>{children}</span>
+  return <span className='lg:whitespace-nowrap'>{children}</span>
 }
 
 // Links that stand on their own line, tall enough to tap
