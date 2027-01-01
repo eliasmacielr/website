@@ -9,7 +9,7 @@ module.exports = {
   ],
   theme: {
     fontFamily: {
-      serif: ['CMU Serif', 'ui-serif', 'serif'],
+      serif: ['var(--font-cmu-serif)', 'ui-serif', 'serif'],
       sans: ['ui-sans-serif', 'system-ui', 'sans-serif'],
       mono: ['monospace', 'SFMono-Regular', 'ui-monospace'],
     },

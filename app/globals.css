@@ -19,7 +19,7 @@
   }
 
   html {
-    font-family: 'CMU Serif', ui-serif, serif;
+    font-family: var(--font-cmu-serif), ui-serif, serif;
     @apply bg-yellow-50;
     @apply text-gray-800;
     @apply dark:bg-slate-950;
@@ -29,6 +29,13 @@
 
   html.dark {
     color-scheme: dark;
+  }
+
+  address,
+  cite,
+  em,
+  i {
+    font-family: var(--font-cmu-serif-italic), ui-serif, serif;
   }
 
   h1 {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import localFont from 'next/font/local'
 import React from 'react'
 
 import './globals.css'
@@ -11,7 +12,28 @@ import XAxis from '../components/XAxis'
 import YAxis from '../components/YAxis'
 import Overlay from '../components/Overlay'
 
-import 'computer-modern/index.css'
+// Preloaded, with a fallback adjusted to the same metrics so that text doesn't
+// move when the font arrives. See fonts/README.md for how the files were made.
+const cmuSerif = localFont({
+  src: [
+    { path: '../fonts/cmu-serif-latin-500-roman.woff2', weight: '400' },
+    { path: '../fonts/cmu-serif-latin-700-roman.woff2', weight: '700' },
+  ],
+  variable: '--font-cmu-serif',
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
+})
+
+// Only a few pages have italics, so this one loads when it is first needed
+const cmuSerifItalic = localFont({
+  src: '../fonts/cmu-serif-latin-500-italic.woff2',
+  weight: '400',
+  style: 'italic',
+  variable: '--font-cmu-serif-italic',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: 'Times New Roman',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.eliasmacielr.org'),
@@ -73,15 +95,19 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html
+      lang='en'
+      className={`${cmuSerif.variable} ${cmuSerifItalic.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <Header />
-        <div className='mx-auto w-full max-w-screen-xl pt-8 pr-5 pb-12 pl-10 lg:px-8 lg:py-16'>
+        <main className='mx-auto w-full max-w-screen-xl pt-8 pr-5 pb-12 pl-10 lg:px-8 lg:py-16'>
           {children}
-        </div>
+        </main>
         <Footer />
         <Overlay />
         <XAxis />
