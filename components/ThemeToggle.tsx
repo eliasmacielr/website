@@ -1,6 +1,6 @@
 'use client'
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ label }: { label: string }) {
   function toggleTheme() {
     const isDark = document.documentElement.classList.toggle('dark')
     try {
@@ -16,8 +16,8 @@ export default function ThemeToggle() {
     <button
       type='button'
       onClick={toggleTheme}
-      aria-label='Toggle dark mode'
-      title='Toggle dark mode'
+      aria-label={label}
+      title={label}
       className='absolute top-0 right-13 cursor-pointer p-3.5 text-gray-100 hover:bg-gray-100 hover:text-gray-900 lg:right-0'
     >
       {/* Moon */}

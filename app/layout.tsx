@@ -12,6 +12,7 @@ import Overlay from '../components/Overlay'
 import 'computer-modern/index.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.eliasmacielr.org'),
   title: "Elias Maciel's Home Page",
   description: 'Home Page of Elias Maciel',
   keywords: [
