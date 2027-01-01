@@ -18,8 +18,8 @@ export default function Home({ lang }: { lang: Lang }) {
         <div className='space-y-2'>
           <p>
             {t(
-              'My main area of interest is computer science. In particular, geometric numerical methods, linear algebra and numerical linear algebra. I am also interested in artificial intelligence and full-stack software engineering.',
-              'Mi principal área de interés son las ciencias de la computación. En particular los métodos numéricos geométricos, el álgebra lineal y álgebra lineal numérica. También me interesan la inteligencia artificial y la ingeniería de sistemas de software.',
+              'My main area of interest is computer science. In particular, geometric numerical methods, linear algebra and numerical linear algebra. I am also interested in artificial intelligence and fullstack engineering.',
+              'Mi principal área de interés son las ciencias de la computación. En particular los métodos numéricos geométricos, el álgebra lineal y álgebra lineal numérica. También me interesan la inteligencia artificial y la ingeniería fullstack.',
             )}
           </p>
           <p>
@@ -33,12 +33,12 @@ export default function Home({ lang }: { lang: Lang }) {
 
       <Section id='work' title={t('Work', 'Trabajo')}>
         <Entry
-          title={t('AI Trainer', 'Entrenador de IA')}
+          title={t('Independent Consultant', 'Consultor Independiente')}
           meta={
             <>
-              {t('AI Trainer and Full-stack Engineer', 'Entrenador de IA e Ingeniero Fullstack')},{' '}
+              {t('AI Trainer and Fullstack Engineer', 'Entrenador de IA e Ingeniero Fullstack')},{' '}
               <Dates>
-                {t('December 2026-present', 'diciembre de 2026-actualidad')}
+                {t('December 2026 - present', 'Diciembre de 2026 - actualidad')}
               </Dates>
             </>
           }
@@ -47,9 +47,9 @@ export default function Home({ lang }: { lang: Lang }) {
           title={t('Freelancer', 'Independiente')}
           meta={
             <>
-              {t('Full-stack Engineer', 'Ingeniero Fullstack')},{' '}
+              {t('Fullstack Engineer', 'Ingeniero Fullstack')},{' '}
               <Dates>
-                {t('June 2023-present', 'junio de 2023-actualidad')}
+                {t('June 2023 - present', 'Junio de 2023 - actualidad')}
               </Dates>
             </>
           }
@@ -61,7 +61,7 @@ export default function Home({ lang }: { lang: Lang }) {
           meta={
             <>
               {t('Frontend Engineer', 'Ingeniero de Frontend')},{' '}
-              <Dates>{t('March 2023-June 2023', 'marzo-junio de 2023')}</Dates>
+              <Dates>{t('March 2023 - June 2023', 'Marzo - Junio de 2023')}</Dates>
             </>
           }
         />
@@ -74,8 +74,8 @@ export default function Home({ lang }: { lang: Lang }) {
               {t('Fullstack Engineer', 'Ingeniero Fullstack')},{' '}
               <Dates>
                 {t(
-                  'December 2020-January 2023',
-                  'diciembre de 2020-enero de 2023',
+                  'December 2020 - January 2023',
+                  'Diciembre de 2020 - Enero de 2023',
                 )}
               </Dates>
             </>
@@ -90,7 +90,7 @@ export default function Home({ lang }: { lang: Lang }) {
               <Dates>
                 {t(
                   'September 2017-October 2018',
-                  'septiembre de 2017-octubre de 2018',
+                  'Septiembre de 2017 - Octubre de 2018',
                 )}
               </Dates>
             </>
@@ -104,7 +104,7 @@ export default function Home({ lang }: { lang: Lang }) {
             <>
               {t('Junior Software Analyst', 'Analista Junior de Software')},{' '}
               <Dates>
-                {t('September-December 2015', 'septiembre-diciembre de 2015')}
+                {t('September - December 2015', 'Septiembre - Diciembre de 2015')}
               </Dates>
             </>
           }
