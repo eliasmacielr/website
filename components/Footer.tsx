@@ -17,7 +17,7 @@ export default function Footer() {
     >
       <p className='text-base lg:text-2xl'>
         {t('Built with Brain & Brawn by', 'Hecho con cerebro y fuerza por')}{' '}
-        Elias Maciel - {year}.
+        Elias Maciel - <span suppressHydrationWarning>{year}</span>.
       </p>
     </footer>
   )

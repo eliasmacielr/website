@@ -23,6 +23,10 @@ export default function SettingsMenu() {
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
+    setOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
     if (!open) return
 
     function handlePointerDown(event: PointerEvent) {
