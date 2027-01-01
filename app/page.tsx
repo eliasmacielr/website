@@ -67,7 +67,10 @@ export default function Home() {
           </dl>
           <dl className='mb-8'>
             <dt>
-              <p className='font-bold'>Logo Media</p>
+              <p className='font-bold'>
+                <a href='https://shoptechs.com'>Shop Techs</a> (formerly Logo
+                Media)
+              </p>
             </dt>
             <dd>
               <p>Web Developer, March 2023-June 2023.</p>
@@ -75,7 +78,7 @@ export default function Home() {
           </dl>
           <dl className='mb-8'>
             <dt>
-              <p className='font-bold'>VR Products I LLC</p>
+              <p className='font-bold'>VR Products I LLC (<a href='https://vaperanger.com'>Vaperanger</a>)</p>
             </dt>
             <dd>
               <p>Web Developer, December 2020-January 2023.</p>
@@ -83,7 +86,7 @@ export default function Home() {
           </dl>
           <dl className='mb-8'>
             <dt>
-              <p className='font-bold'>Konecta - Software Factory</p>
+              <p className='font-bold'><a href='https://konecta.com.py/'>Konecta - Software Factory</a></p>
             </dt>
             <dd>
               <p>Software Developer, September 2017-October 2018.</p>
@@ -92,7 +95,7 @@ export default function Home() {
           <dl className='mb-8'>
             <dt>
               <p className='font-bold'>
-                Cluster de Investigación Aplicada (CIA) &mdash; FP-UNA
+                <a href='https://www.pol.una.py/archivos/concursos/160711-concurso-cia-programadores-junior-v2.pdf'>Cluster de Investigación Aplicada (CIA) &mdash; FP-UNA</a>
               </p>
             </dt>
             <dd>

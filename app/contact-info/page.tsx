@@ -87,17 +87,6 @@ export default function ContactInfo() {
           100080232595377
         </Link>
       </div>
-
-      <a
-        href='https://data.typeracer.com/pit/profile?user=eliasmacielr&ref=badge'
-        target='_top'
-      >
-        <img
-          src='https://data.typeracer.com/misc/badge?user=eliasmacielr'
-          style={{ border: 0 }}
-          alt='TypeRacer.com scorecard for user eliasmacielr'
-        />
-      </a>
     </div>
   )
 }
