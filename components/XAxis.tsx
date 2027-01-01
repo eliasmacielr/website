@@ -2,7 +2,7 @@
 export default function XAxis() {
   return (
     <div
-      className='fixed bottom-[5px] left-0 invisible lg:visible'
+      className='invisible fixed bottom-[5px] left-0 lg:visible'
       aria-hidden='true'
     >
       <svg
