@@ -1,87 +1,73 @@
-import Link from 'next/link'
-
 import { type Lang, translator } from '../../lib/i18n'
+import Entry, { Dates, EntryLinks } from '../Entry'
+import Section from '../Section'
 
 export default function CoursesAndTeaching({ lang }: { lang: Lang }) {
   const t = translator(lang)
 
   return (
-    <div className='px-8 lg:px-0'>
-      <h2 id='teaching' className='mb-4'>
-        {t('Teaching', 'Docencia')}
-      </h2>
-      <dl className='mb-12'>
-        <dt>
-          <p className='font-bold'>{t('Algorithms I', 'Algoritmos I')}</p>
-        </dt>
-        <dd>
+    <>
+      <Section id='teaching' title={t('Teaching', 'Docencia')}>
+        <Entry
+          title={t('Algorithms I', 'Algoritmos I')}
+          meta={t(
+            'Assistant lecturer, Mechatronic Engineering',
+            'Auxiliar de enseñanza, Ingeniería en Mecatrónica',
+          )}
+        >
           <p>
             {t(
               'National University of Asunción - Engineering School',
               'Universidad Nacional de Asunción - Facultad de Ingeniería',
             )}
-            <br />
-            {t('Mechatronic Engineering', 'Ingeniería en Mecatrónica')}
-            <br />
-            {t('Assistant lecturer', 'Auxiliar de enseñanza')}
           </p>
-        </dd>
-      </dl>
-      <dl className='mb-12'>
-        <dt>
-          <p className='font-bold'>Programación Funcional en Haskell</p>
-        </dt>
-        <dd>
-          <p>
-            <Link
-              href='https://drive.google.com/open?id=1hKwQ8JaRDSUPoV-IUloNr6DpI3fbt8WT'
-              target='_blank'
-              rel='noreferrer'
-            >
-              {t('[materials]', '[materiales]')}
-            </Link>
-          </p>
-        </dd>
-      </dl>
+        </Entry>
+        <Entry title='Programación Funcional en Haskell' titleLang='es'>
+          <EntryLinks
+            links={[
+              {
+                href: 'https://drive.google.com/open?id=1hKwQ8JaRDSUPoV-IUloNr6DpI3fbt8WT',
+                label: t('Course materials', 'Materiales del curso'),
+              },
+            ]}
+          />
+        </Entry>
+      </Section>
 
-      <h2 id='schools-and-seminars' className='mb-4'>
-        {t(
-          "Schools and seminars I've attended",
+      <Section
+        id='schools-and-seminars'
+        title={t(
+          'Schools and seminars I’ve attended',
           'Escuelas y seminarios a los que asistí',
         )}
-      </h2>
-      <ul>
-        <li className='mb-2'>
-          <p>
-            <Link href='https://dotdev.shopify.com/'>
-              DotDev 2026 - Shopify&apos;s Developer Event in Toronto, Canada, July 21-22.
-            </Link>
-          </p>
-        </li>
-        <li className='mb-2'>
-          <p>
-            <Link href='https://www.ci2ma.udec.cl/epanum2019/'>
-              EPANUM 2019
-            </Link>
-          </p>
-        </li>
-        <li className='mb-2'>
-          <p>
-            <Link
-              href='http://www.cc.pol.una.py/index.php/2016/06/01/current-trends-in-data-science-seminar/'
-              target='_blank'
-              rel='noreferrer'
-            >
-              Current Trends in Data Science
-            </Link>
-          </p>
-        </li>
-        <li className='mb-2'>
-          <p>
-            <Link href='#'>Introducción a la Programación Competitiva</Link>
-          </p>
-        </li>
-      </ul>
-    </div>
+      >
+        <Entry
+          title='DotDev 2026'
+          href='https://dotdev.shopify.com/'
+          meta={
+            <>
+              {t(
+                'Shopify’s Developer Event, Toronto, Canada',
+                'Evento para desarrolladores de Shopify, Toronto, Canadá',
+              )}
+              , <Dates>{t('July 21–22', '21–22 de julio')}</Dates>
+            </>
+          }
+        />
+        <Entry
+          title='EPANUM 2019'
+          href='https://www.ci2ma.udec.cl/epanum2019/'
+        />
+        <Entry
+          title='Current Trends in Data Science'
+          titleLang='en'
+          href='http://www.cc.pol.una.py/index.php/2016/06/01/current-trends-in-data-science-seminar/'
+        />
+        <Entry
+          title='Introducción a la Programación Competitiva'
+          titleLang='es'
+        />
+      </Section>
+    </>
   )
 }

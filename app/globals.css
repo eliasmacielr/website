@@ -4,6 +4,20 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  :root {
+    --ink-muted: theme(colors.gray.600);
+    --line: theme(colors.stone.300);
+    --wash: theme(colors.yellow.100);
+    /* Height of the x axis with its page names, below 1024px */
+    --dock: 68px;
+  }
+
+  html.dark {
+    --ink-muted: theme(colors.gray.400);
+    --line: theme(colors.slate.700);
+    --wash: theme(colors.slate.900);
+  }
+
   html {
     font-family: 'CMU Serif', ui-serif, serif;
     @apply bg-yellow-50;
@@ -22,11 +36,11 @@
     @apply font-bold;
   }
   h2 {
-    @apply text-3xl;
+    @apply text-[26px]/8 lg:text-3xl;
     @apply font-bold;
   }
   h3 {
-    @apply text-2xl;
+    @apply text-[22px]/7 lg:text-2xl;
     @apply font-bold;
   }
   h4 {
@@ -39,11 +53,17 @@
     @apply text-xl;
   }
 
+  /* Links take the size of the text around them */
   p,
-  a,
   li,
   address {
-    @apply text-xl;
+    @apply text-lg/6.5 lg:text-xl;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
   }
 
   header a {
@@ -61,6 +81,28 @@
     @apply dark:hover:text-gray-900;
     @apply dark:hover:bg-blue-300;
     @apply underline;
+  }
+
+  /* Phone axes draw outward from the origin when the site loads */
+  @media (prefers-reduced-motion: no-preference) {
+    .draw-up {
+      animation: drawUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .draw-right {
+      animation: drawRight 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+
+  @keyframes drawUp {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes drawRight {
+    from {
+      transform: scaleX(0);
+    }
   }
 
   #overlay-y-axis {

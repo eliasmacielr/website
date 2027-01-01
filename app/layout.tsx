@@ -5,6 +5,8 @@ import './globals.css'
 
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import AxisNav from '../components/AxisNav'
+import PhoneYAxis from '../components/PhoneYAxis'
 import XAxis from '../components/XAxis'
 import YAxis from '../components/YAxis'
 import Overlay from '../components/Overlay'
@@ -42,7 +44,8 @@ export const metadata: Metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
+  // Lets the navigation bar reach the bottom edge on phones with a home bar
+  viewportFit: 'cover',
   colorScheme: 'light dark',
 }
 
@@ -76,13 +79,15 @@ export default function RootLayout({
       </head>
       <body>
         <Header />
-        <div className='mx-auto w-full max-w-screen-xl py-16 lg:px-8'>
+        <div className='mx-auto w-full max-w-screen-xl pt-8 pr-5 pb-12 pl-10 lg:px-8 lg:py-16'>
           {children}
         </div>
         <Footer />
         <Overlay />
         <XAxis />
         <YAxis />
+        <PhoneYAxis />
+        <AxisNav />
       </body>
     </html>
   )

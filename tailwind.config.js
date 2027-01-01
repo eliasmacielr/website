@@ -24,6 +24,10 @@ module.exports = {
       blue: colors.blue,
       yellow: colors.yellow,
       red: colors.red,
+      // Theme-aware colors, defined in app/globals.css
+      muted: 'var(--ink-muted)',
+      line: 'var(--line)',
+      wash: 'var(--wash)',
     },
   },
   plugins: [],

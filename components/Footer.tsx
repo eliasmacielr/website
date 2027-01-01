@@ -13,9 +13,9 @@ export default function Footer() {
   return (
     <footer
       lang={lang}
-      className='flex flex-col items-center bg-slate-800 text-gray-200'
+      className='bg-slate-800 pt-8 pr-5 pb-[calc(2rem+var(--dock)+env(safe-area-inset-bottom))] pl-10 text-gray-200 lg:p-12 lg:text-center'
     >
-      <p className='p-12 text-2xl'>
+      <p className='text-base lg:text-2xl'>
         {t('Built with Brain & Brawn by', 'Hecho con cerebro y fuerza por')}{' '}
         Elias Maciel - {year}.
       </p>

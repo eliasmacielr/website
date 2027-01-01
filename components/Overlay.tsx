@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 
 export default function Overlay() {
   return (
-    <div className='fixed right-0 top-0 h-fit w-fit'>
+    <div className='fixed top-0 right-0 hidden h-fit w-fit motion-safe:lg:block'>
       <motion.div
         className='fixed right-0 top-0 h-full bg-black'
         initial={{ width: 'calc(100vw - 100px)' }}

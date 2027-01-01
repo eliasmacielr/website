@@ -24,6 +24,30 @@ export function alternatePath(pathname: string): string {
     : localizePath(pathname, 'es')
 }
 
+// The site's pages, in navigation order. `short` is for narrow screens.
+export function pages(
+  lang: Lang,
+): { href: string; label: string; short?: string }[] {
+  const t = translator(lang)
+  return [
+    { href: localizePath('/', lang), label: t('Home', 'Inicio') },
+    {
+      href: localizePath('/projects', lang),
+      label: t('Projects', 'Proyectos'),
+    },
+    {
+      href: localizePath('/courses-teaching', lang),
+      label: t('Courses & Teaching', 'Cursos y docencia'),
+      short: t('Teaching', 'Docencia'),
+    },
+    {
+      href: localizePath('/contact-info', lang),
+      label: t('Contact & Info', 'Contacto'),
+      short: t('Contact', 'Contacto'),
+    },
+  ]
+}
+
 export function pageMetadata(path: string, lang: Lang): Metadata {
   const t = translator(lang)
   return {

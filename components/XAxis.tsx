@@ -38,7 +38,10 @@ export default function XAxis() {
   }
 
   return (
-    <div className='fixed bottom-[5px] left-0' aria-hidden='true'>
+    <div
+      className='fixed bottom-[5px] left-0 hidden lg:block'
+      aria-hidden='true'
+    >
       <motion.svg
         className='absolute bottom-[-2px] left-0 text-blue-600 dark:text-blue-400'
         xmlns='http://www.w3.org/2000/svg'

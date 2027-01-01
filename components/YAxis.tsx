@@ -54,7 +54,7 @@ export default function YAxis() {
 
   return (
     <div
-      className='fixed bottom-0 left-[5px] overflow-visible'
+      className='fixed bottom-0 left-[5px] hidden overflow-visible lg:block'
       aria-hidden='true'
     >
       <motion.svg
