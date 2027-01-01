@@ -9,7 +9,7 @@ module.exports = {
   ],
   theme: {
     fontFamily: {
-      serif: ['CMU Serif', 'ui-serif', 'serif'],
+      serif: ['var(--font-cmu-serif)', 'ui-serif', 'serif'],
       sans: ['ui-sans-serif', 'system-ui', 'sans-serif'],
       mono: ['monospace', 'SFMono-Regular', 'ui-monospace'],
     },
@@ -24,6 +24,10 @@ module.exports = {
       blue: colors.blue,
       yellow: colors.yellow,
       red: colors.red,
+      // Theme-aware colors, defined in app/globals.css
+      muted: 'var(--ink-muted)',
+      line: 'var(--line)',
+      wash: 'var(--wash)',
     },
   },
   plugins: [],
