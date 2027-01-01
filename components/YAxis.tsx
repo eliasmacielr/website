@@ -2,7 +2,7 @@
 export default function YAxis() {
   return (
     <div
-      className='fixed bottom-0 left-[5px] invisible overflow-visible lg:visible'
+      className='invisible fixed bottom-0 left-[5px] overflow-visible lg:visible'
       aria-hidden='true'
     >
       <svg
