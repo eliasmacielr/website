@@ -42,8 +42,26 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
-  colorScheme: 'light',
+  colorScheme: 'light dark',
 }
+
+// Runs before first paint to avoid a flash of the wrong theme. An explicit choice
+// saved by ThemeToggle wins; otherwise the system preference is followed.
+const themeScript = `(function () {
+  var query = window.matchMedia('(prefers-color-scheme: dark)')
+  function applyTheme() {
+    var saved = null
+    try {
+      saved = localStorage.getItem('theme')
+    } catch (e) {}
+    document.documentElement.classList.toggle(
+      'dark',
+      saved ? saved === 'dark' : query.matches
+    )
+  }
+  applyTheme()
+  query.addEventListener('change', applyTheme)
+})()`
 
 export default function RootLayout({
   children,
@@ -51,7 +69,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang='en'>
+    <html lang='en' suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <Header />
         <div className='mx-auto w-full max-w-screen-xl py-16 lg:px-8'>

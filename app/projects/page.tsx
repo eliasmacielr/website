@@ -3,7 +3,7 @@ import Link from 'next/link'
 export default function Projects() {
   return (
     <div className='px-8 lg:px-0'>
-      <h2 id='projects' className='mb-4 lg:mb-0'>
+      <h2 id='projects' className='mb-4'>
         Projects
       </h2>
       <article className='mb-16'>

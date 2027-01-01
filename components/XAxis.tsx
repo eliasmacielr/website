@@ -40,7 +40,7 @@ export default function XAxis() {
   return (
     <div className='fixed bottom-[5px] left-0' aria-hidden='true'>
       <motion.svg
-        className='absolute bottom-[-2px] left-0 text-blue-600'
+        className='absolute bottom-[-2px] left-0 text-blue-600 dark:text-blue-400'
         xmlns='http://www.w3.org/2000/svg'
         width='30'
         height='15'
@@ -62,7 +62,7 @@ export default function XAxis() {
         animate={{ x: size.width - 51 }}
         initial={{ x: 45 }}
         transition={{ duration: 2 }}
-        className='absolute bottom-[3px] text-blue-600'
+        className='absolute bottom-[3px] text-blue-600 dark:text-blue-400'
         xmlns='http://www.w3.org/2000/svg'
         width='24px'
         height='14.1636px'
@@ -92,7 +92,7 @@ export default function XAxis() {
         animate={{ x: size.width - 30 }}
         initial={{ x: 70 }}
         transition={{ duration: 2 }}
-        className='absolute bottom-0 text-blue-600'
+        className='absolute bottom-0 text-blue-600 dark:text-blue-400'
         xmlns='http://www.w3.org/2000/svg'
         width='22.035px'
         height='20.495px'

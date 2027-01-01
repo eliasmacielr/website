@@ -61,7 +61,7 @@ export default function YAxis() {
         animate={{ y: -size.height + 40 }}
         initial={{ y: -45 }}
         transition={{ duration: 2 }}
-        className=' text-red-600'
+        className=' text-red-600 dark:text-red-400'
         xmlns='http://www.w3.org/2000/svg'
         width='21.507px'
         height='29.28px'
@@ -93,7 +93,7 @@ export default function YAxis() {
         animate={{ y: -size.height + 40 }}
         initial={{ y: -45 }}
         transition={{ duration: 2 }}
-        className='absolute  text-red-600'
+        className='absolute  text-red-600 dark:text-red-400'
         xmlns='http://www.w3.org/2000/svg'
         width='22px'
         height='16.1636px'
@@ -122,7 +122,7 @@ export default function YAxis() {
 
       <motion.svg
         variants={draw}
-        className='absolute bottom-0 left-[-1px] origin-center rotate-180 overflow-visible text-red-600'
+        className='absolute bottom-0 left-[-1px] origin-center rotate-180 overflow-visible text-red-600 dark:text-red-400'
         xmlns='http://www.w3.org/2000/svg'
         width='15'
         xmlnsXlink='http://www.w3.org/1999/xlink'

@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { MouseEventHandler } from 'react'
 
+import ThemeToggle from './ThemeToggle'
+
 export default function Header() {
   function myFunction(): void {
     var x = document.getElementById('myLinks')
@@ -17,6 +19,7 @@ export default function Header() {
 
   return (
     <header className='relative flex flex-col items-center bg-slate-800 text-gray-200'>
+      <ThemeToggle />
       <div className='w-full max-w-screen-xl'>
         <h1 className='flex justify-center pb-2 pt-4 lg:hidden lg:pb-6 lg:pt-16'>
           <svg

@@ -15,7 +15,7 @@ export default function ContactInfo() {
         <br />
         UNA institutional e-mail: <code>emaciel at pol dot una dot py</code>
         <br />
-        Fernando de la Mora, Central
+        Asunción
         <br />
         Paraguay
       </address>
@@ -44,6 +44,7 @@ export default function ContactInfo() {
           <Image
             src='/img/GitHub-Mark-32px.png'
             alt='GitHub Logo'
+            className='dark:invert'
             width={32}
             height={32}
           />
@@ -55,7 +56,13 @@ export default function ContactInfo() {
           rel='noreferrer'
           className='flex flex-row gap-4'
         >
-          <Image src='/img/X_logo.png' alt='X Logo' width={32} height={32} />
+          <Image
+            src='/img/X_logo.png'
+            alt='X Logo'
+            className='dark:invert'
+            width={32}
+            height={32}
+          />
           @eliasmacielr
         </Link>
         <Link
